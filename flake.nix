@@ -5,9 +5,18 @@
     { nixpkgs, ... }:
     let
       targets = {
-        x86_64-linux = [ "x86_64-unknown-linux-gnu" "sha256-ndGBqsnIHK52slXpU9ohyeYD/FtAZEfrJsler2ftlpo=" ];
-        aarch64-linux = [ "aarch64-unknown-linux-gnu" "sha256-t+ts5lr7nNxSKdrfGxpWFIXc2ykqBtaIV81gl3FvCLo=" ];
-        aarch64-darwin = [ "aarch64-apple-darwin" "sha256-lBrNbsTHRkRKVABkUiCc0O+Y9aNO7lCJUgAWxApB+Cw=" ];
+        x86_64-linux = [
+          "x86_64-unknown-linux-gnu"
+          "sha256-ndGBqsnIHK52slXpU9ohyeYD/FtAZEfrJsler2ftlpo="
+        ];
+        aarch64-linux = [
+          "aarch64-unknown-linux-gnu"
+          "sha256-t+ts5lr7nNxSKdrfGxpWFIXc2ykqBtaIV81gl3FvCLo="
+        ];
+        aarch64-darwin = [
+          "aarch64-apple-darwin"
+          "sha256-lBrNbsTHRkRKVABkUiCc0O+Y9aNO7lCJUgAWxApB+Cw="
+        ];
       };
     in
     {
@@ -17,8 +26,9 @@
           pkgs = nixpkgs.legacyPackages.${system};
           version = "1.0.0";
         in
-        {
-          default = pkgs.stdenvNoCC.mkDerivation {
+        rec {
+          default = clice;
+          clice = pkgs.stdenvNoCC.mkDerivation {
             pname = "clice";
             inherit version;
             src = pkgs.fetchurl {
